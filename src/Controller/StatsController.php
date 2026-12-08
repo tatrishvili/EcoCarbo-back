@@ -36,20 +36,20 @@ class StatsController extends AbstractController
         $dailyCo2 = array_sum(array_column(iterator_to_array(
             new \ArrayIterator($todayEntries)), 'co2'));
 
-        // Weekly (last 7 days)
-        $weekAgo = (new \DateTime('-7 days'))->format('Y-m-d');
+        // Weekly (7 derniers jours, aujourd'hui inclus : -6 jours, pas -7 qui comptait 8 jours)
+        $weekAgo = (new \DateTime('-6 days'))->format('Y-m-d');
         $weekEntries = array_filter($rawData, fn($e) => $e['date'] >= $weekAgo);
         $weeklyCo2 = array_sum(array_column(iterator_to_array(
             new \ArrayIterator($weekEntries)), 'co2'));
 
-        // Monthly (last 30 days)
-        $monthAgo = (new \DateTime('-30 days'))->format('Y-m-d');
+        // Monthly (30 derniers jours, aujourd'hui inclus)
+        $monthAgo = (new \DateTime('-29 days'))->format('Y-m-d');
         $monthEntries = array_filter($rawData, fn($e) => $e['date'] >= $monthAgo);
         $monthlyCo2 = array_sum(array_column(iterator_to_array(
             new \ArrayIterator($monthEntries)), 'co2'));
 
-        // Yearly (last 365 days)
-        $yearAgo = (new \DateTime('-365 days'))->format('Y-m-d');
+        // Yearly (365 derniers jours, aujourd'hui inclus)
+        $yearAgo = (new \DateTime('-364 days'))->format('Y-m-d');
         $yearEntries = array_filter($rawData, fn($e) => $e['date'] >= $yearAgo);
         $yearlyCo2 = array_sum(array_column(iterator_to_array(
             new \ArrayIterator($yearEntries)), 'co2'));
